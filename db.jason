@@ -17,5 +17,15 @@
     }
   ],
   "pets": [],
+  "fornecedores": [
+    {
+      "id": "1",
+      "nome": "João da Silva",
+      "razaoSocial": "Pet Alimentos Ltda.",
+      "documento": "12345678000199",
+      "telefone": "47999990000",
+      "tipoServico": "Ração"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
