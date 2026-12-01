@@ -70,7 +70,12 @@ async function excluirTutor(id) {
   await carregarDados();
 }
 
-onMounted(carregarDados);
+onMounted(() => {
+  mensagemSucesso.value = route.query.mensagem
+    ? String(route.query.mensagem)
+    : '';
+  carregarDados();
+});
 </script>
 
 <template>
@@ -96,6 +101,14 @@ onMounted(carregarDados);
         type="text"
         placeholder="Pesquisar tutor por nome, CPF/CNPJ ou e-mail"
       />
+    </div>
+
+    <div
+      v-if="mensagemSucesso"
+      class="alert alert-success"
+      role="alert"
+    >
+      {{ mensagemSucesso }}
     </div>
 
     <div class="table-wrap">

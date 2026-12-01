@@ -265,7 +265,7 @@ async function salvarTutor() {
       path: '/tutores',
       query: { mensagem: 'Tutor cadastrado com sucesso!' },
     });
-  } catch (erro) {
+  } catch {
     mensagemErro.value =
       'Não foi possível cadastrar o tutor. Verifique se o JSON Server está em execução.';
   }
