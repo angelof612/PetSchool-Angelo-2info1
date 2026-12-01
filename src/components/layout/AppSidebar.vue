@@ -52,6 +52,30 @@ import { RouterLink } from 'vue-router';
         ></i>
         Novo tutor
       </RouterLink>
+
+      <RouterLink
+        class="nav-link"
+        active-class="active"
+        to="/fornecedores"
+      >
+        <i
+          class="bi bi-building me-2"
+          aria-hidden="true"
+        ></i>
+        Fornecedores
+      </RouterLink>
+
+      <RouterLink
+        class="nav-link"
+        active-class="active"
+        to="/fornecedores/novo"
+      >
+        <i
+          class="bi bi-building-add me-2"
+          aria-hidden="true"
+        ></i>
+        Novo fornecedor
+      </RouterLink>
     </div>
   </nav>
 </template>

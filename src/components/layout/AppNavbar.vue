@@ -51,6 +51,11 @@ import { RouterLink } from 'vue-router';
             to="/tutores"
             >Tutores</RouterLink
           >
+          <RouterLink
+            class="nav-link"
+            to="/fornecedores"
+            >Fornecedores</RouterLink
+          >
         </div>
       </div>
     </div>

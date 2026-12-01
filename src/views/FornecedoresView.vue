@@ -50,7 +50,12 @@ async function excluirFornecedor(fornecedor) {
   }
 }
 
-onMounted(carregarFornecedores);
+onMounted(() => {
+  mensagemSucesso.value = route.query.mensagem
+    ? String(route.query.mensagem)
+    : '';
+  carregarFornecedores();
+});
 </script>
 
 <template>
