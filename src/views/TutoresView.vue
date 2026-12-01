@@ -1,11 +1,13 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRoute } from 'vue-router';
 
 const API_URL = 'http://localhost:3000';
+const route = useRoute();
 const tutores = ref([]);
 const pets = ref([]);
 const termoBusca = ref('');
+const mensagemSucesso = ref('');
 
 async function carregarDados() {
   const [respostaTutores, respostaPets] = await Promise.all([
@@ -34,7 +36,12 @@ const tutoresFiltrados = computed(() => {
     const email = (tutor.email || '').toLowerCase();
     const telefone = (tutor.telefone || '').toLowerCase();
 
-    return nome.includes(texto) || cpf.includes(texto) || email.includes(texto) || telefone.includes(texto);
+    return (
+      nome.includes(texto) ||
+      cpf.includes(texto) ||
+      email.includes(texto) ||
+      telefone.includes(texto)
+    );
   });
 });
 
@@ -42,11 +49,15 @@ async function excluirTutor(id) {
   const tutorComPets = petsDoTutor(id);
 
   if (tutorComPets.length > 0) {
-    alert('Este tutor possui pets vinculados. Remova ou transfira os pets antes de excluir o tutor.');
+    alert(
+      'Este tutor possui pets vinculados. Remova ou transfira os pets antes de excluir o tutor.',
+    );
     return;
   }
 
-  const confirmarExclusao = window.confirm('Deseja realmente remover este tutor?');
+  const confirmarExclusao = window.confirm(
+    'Deseja realmente remover este tutor?',
+  );
 
   if (!confirmarExclusao) {
     return;
@@ -70,7 +81,10 @@ onMounted(carregarDados);
         <p>Consulte os tutores cadastrados e seus pets.</p>
       </div>
 
-      <RouterLink class="btn btn-primary add-btn" :to="{ name: 'addTutor' }">
+      <RouterLink
+        class="btn btn-primary add-btn"
+        :to="{ name: 'addTutor' }"
+      >
         + Cadastrar Tutor
       </RouterLink>
     </header>
@@ -100,7 +114,10 @@ onMounted(carregarDados);
         </thead>
 
         <tbody>
-          <tr v-for="tutor in tutoresFiltrados" :key="tutor.id">
+          <tr
+            v-for="tutor in tutoresFiltrados"
+            :key="tutor.id"
+          >
             <td>{{ tutor.id }}</td>
             <td>{{ tutor.nome }}</td>
             <td>{{ tutor.cpfCnpj || '---' }}</td>
@@ -109,16 +126,30 @@ onMounted(carregarDados);
             <td>{{ petsDoTutor(tutor.id).length }}</td>
             <td>
               <span v-if="petsDoTutor(tutor.id).length > 0">
-                {{ petsDoTutor(tutor.id).map((pet) => pet.nome).join(' / ') }}
+                {{
+                  petsDoTutor(tutor.id)
+                    .map((pet) => pet.nome)
+                    .join(' / ')
+                }}
               </span>
-              <span v-else class="text-body-secondary">Nenhum pet vinculado</span>
+              <span
+                v-else
+                class="text-body-secondary"
+                >Nenhum pet vinculado</span
+              >
             </td>
             <td>
               <div class="action-group">
-                <RouterLink class="btn btn-sm btn-outline-primary action-btn" :to="`/tutores/${tutor.id}`">
+                <RouterLink
+                  class="btn btn-sm btn-outline-primary action-btn"
+                  :to="`/tutores/${tutor.id}`"
+                >
                   Visualizar
                 </RouterLink>
-                <button class="btn btn-sm btn-outline-danger action-btn danger-btn" @click="excluirTutor(tutor.id)">
+                <button
+                  class="btn btn-sm btn-outline-danger action-btn danger-btn"
+                  @click="excluirTutor(tutor.id)"
+                >
                   Remover
                 </button>
               </div>
@@ -128,7 +159,9 @@ onMounted(carregarDados);
       </table>
     </div>
 
-    <div class="footer-text">Exibindo {{ tutoresFiltrados.length }} tutores</div>
+    <div class="footer-text">
+      Exibindo {{ tutoresFiltrados.length }} tutores
+    </div>
   </div>
 </template>
 
