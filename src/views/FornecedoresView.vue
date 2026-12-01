@@ -19,7 +19,7 @@ async function carregarFornecedores() {
     }
 
     fornecedores.value = await resposta.json();
-  } catch (erro) {
+  } catch {
     mensagemErro.value = 'Não foi possível carregar os fornecedores.';
   }
 }
@@ -45,7 +45,7 @@ async function excluirFornecedor(fornecedor) {
 
     mensagemSucesso.value = 'Fornecedor excluído com sucesso!';
     await carregarFornecedores();
-  } catch (erro) {
+  } catch {
     mensagemErro.value = 'Não foi possível excluir o fornecedor.';
   }
 }

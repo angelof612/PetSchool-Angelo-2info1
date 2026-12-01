@@ -46,6 +46,14 @@
       "documento": "12345678000199",
       "telefone": "47999990000",
       "tipoServico": "Ração"
+    },
+    {
+      "nome": "Fornecedor Teste",
+      "razaoSocial": "Empresa Teste Ltda",
+      "documento": "12345678000199",
+      "telefone": "47999990000",
+      "tipoServico": "Ração",
+      "id": "UfeRu41qT6A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

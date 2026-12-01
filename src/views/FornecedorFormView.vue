@@ -37,12 +37,14 @@ function validarCampo(campo) {
 }
 
 function validarFormulario() {
+  const nomeValido = validarCampo('nome');
+  const razaoValida = validarCampo('razaoSocial');
+  const documentoValido = validarCampo('documento');
+  const telefoneValido = validarCampo('telefone');
+  const tipoValido = validarCampo('tipoServico');
+
   return (
-    validarCampo('nome') &&
-    validarCampo('razaoSocial') &&
-    validarCampo('documento') &&
-    validarCampo('telefone') &&
-    validarCampo('tipoServico')
+    nomeValido && razaoValida && documentoValido && telefoneValido && tipoValido
   );
 }
 
@@ -66,7 +68,7 @@ async function carregarFornecedor() {
       telefone: dados.telefone || '',
       tipoServico: dados.tipoServico || '',
     };
-  } catch (erro) {
+  } catch {
     mensagemErro.value = 'Não foi possível carregar os dados do fornecedor.';
   }
 }
@@ -110,7 +112,7 @@ async function salvarFornecedor() {
           : 'Fornecedor cadastrado com sucesso!',
       },
     });
-  } catch (erro) {
+  } catch {
     mensagemErro.value = editando.value
       ? 'Não foi possível atualizar o fornecedor.'
       : 'Não foi possível cadastrar o fornecedor.';
