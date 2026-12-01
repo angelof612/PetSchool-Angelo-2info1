@@ -1,0 +1,21 @@
+{
+  "tutores": [
+    {
+      "id": "1",
+      "nome": "João",
+      "telefone": "479999100100"
+    },
+    {
+      "id": "2",
+      "nome": "Maria",
+      "telefone": "479999100100"
+    },
+    {
+      "id": "3",
+      "nome": "Ana",
+      "telefone": "479999100100"
+    }
+  ],
+  "pets": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
