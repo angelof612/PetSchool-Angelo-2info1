@@ -38,7 +38,7 @@ onMounted(carregarTutores);
 </script>
 
 <template>
-  <div>
+  <div class="pet-form-page">
     <header class="mb-4">
       <h1 class="text-2xl font-bold">Listagem de Pets</h1>
       <p class="text-body-secondary mb-0">Cadastro de Pets no sistema.</p>
@@ -143,3 +143,47 @@ onMounted(carregarTutores);
     </form>
   </div>
 </template>
+
+<style scoped>
+.pet-form-page {
+  max-width: 980px;
+}
+
+.pet-form-page form {
+  margin-top: 1.25rem;
+  background: #fff;
+  border: 1px solid #dde4ea;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 14px rgb(38 52 66 / 6%);
+}
+
+.pet-form-page .col-md-6 {
+  margin-bottom: 1rem;
+}
+
+.pet-form-page .form-label {
+  color: #263442;
+  font-weight: 650;
+}
+
+.pet-form-page .form-control,
+.pet-form-page .form-select {
+  min-height: 46px;
+  border-radius: 8px;
+}
+
+.pet-form-page .btn-success {
+  min-width: 150px;
+  min-height: 46px;
+  font-weight: 700;
+  margin-top: 0.25rem !important;
+}
+
+@media (max-width: 768px) {
+  .pet-form-page .btn-primary,
+  .pet-form-page .btn-success {
+    width: 100%;
+  }
+}
+</style>

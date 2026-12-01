@@ -51,7 +51,7 @@ onMounted(carregarDados);
 </script>
 
 <template>
-  <div>
+  <div class="pet-list-page">
     <header class="mb-4">
       <h1 class="text-2xl font-bold">Listagem de Pets</h1>
       <p class="text-body-secondary mb-0">
@@ -87,16 +87,95 @@ onMounted(carregarDados);
           <td>{{ pet.especie }}</td>
           <td>{{ nomeDoTutor(pet.tutorId) }}</td>
           <td>
-            <RouterLink :to="`/pets/${pet.id}`"> Visualizar </RouterLink>
-            <button
-              class="btn btn-danger mr-5"
-              @click="excluirPet(pet.id)"
-            >
-              Excluir
-            </button>
+            <div class="pet-actions">
+              <RouterLink :to="`/pets/${pet.id}`">Visualizar</RouterLink>
+              <button
+                class="btn btn-sm btn-danger"
+                @click="excluirPet(pet.id)"
+              >
+                Excluir
+              </button>
+            </div>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
 </template>
+
+<style scoped>
+.pet-list-page {
+  width: 100%;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3vw, 3rem);
+  font-weight: 800;
+  color: #263442;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  margin: 0.35rem 0 0;
+  color: #667580;
+  font-size: 1.05rem;
+}
+
+.table {
+  margin-top: 1.25rem;
+  background: #fff;
+  border: 1px solid #dde4ea;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead th {
+  background: #edf2ef;
+  color: #34453e;
+  padding: 0.85rem 0.8rem;
+  vertical-align: middle;
+}
+
+.table tbody td {
+  padding: 0.85rem 0.8rem;
+  vertical-align: middle;
+}
+
+.pet-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pet-actions .btn-link,
+.pet-actions a {
+  text-decoration: none;
+  color: #237cbd;
+  font-weight: 600;
+}
+
+.pet-actions .btn-link:hover,
+.pet-actions a:hover {
+  color: #1d6da8;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+  }
+
+  .page-header .btn {
+    width: 100%;
+  }
+}
+</style>
