@@ -28,6 +28,20 @@
       "estado": "SC",
       "cep": "22554-242",
       "id": "oMiid6fvc4s"
+    },
+    {
+      "nome": "fafahh",
+      "cpfCnpj": "143.134.134-13",
+      "telefone": "(13) 41341-3431",
+      "email": "qwdd@sgfsg.com",
+      "dataNascimento": "3131-12-14",
+      "rua": "qdqwqwd",
+      "numero": "23424",
+      "bairro": "qadqqd",
+      "cidade": "qddqqd",
+      "estado": "RR",
+      "cep": "23432-434",
+      "id": "sgN9a49LvUM"
     }
   ],
   "pets": [
@@ -36,6 +50,12 @@
       "especie": "Gato",
       "tutorId": "oMiid6fvc4s",
       "id": "SOL_h7UANW0"
+    },
+    {
+      "nome": "Saborilson Junior II",
+      "especie": "Cachorro",
+      "tutorId": "sgN9a49LvUM",
+      "id": "4FbpLFWY4W8"
     }
   ],
   "fornecedores": [
@@ -46,14 +66,6 @@
       "documento": "12345678000199",
       "telefone": "47999990000",
       "tipoServico": "Ração"
-    },
-    {
-      "nome": "Fornecedor Teste",
-      "razaoSocial": "Empresa Teste Ltda",
-      "documento": "12345678000199",
-      "telefone": "47999990000",
-      "tipoServico": "Ração",
-      "id": "UfeRu41qT6A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -24,6 +24,7 @@ const erros = ref({
 });
 
 const mensagemErro = ref('');
+const isSaving = ref(false);
 const tiposServico = ['Ração', 'Banho', 'Medicamentos', 'Utensílios', 'Outros'];
 
 function validarCampo(campo) {
@@ -76,9 +77,11 @@ async function carregarFornecedor() {
 async function salvarFornecedor() {
   mensagemErro.value = '';
 
-  if (!validarFormulario()) {
+  if (isSaving.value || !validarFormulario()) {
     return;
   }
+
+  isSaving.value = true;
 
   const dados = {
     nome: fornecedor.value.nome.trim(),
@@ -116,6 +119,8 @@ async function salvarFornecedor() {
     mensagemErro.value = editando.value
       ? 'Não foi possível atualizar o fornecedor.'
       : 'Não foi possível cadastrar o fornecedor.';
+  } finally {
+    isSaving.value = false;
   }
 }
 
@@ -281,8 +286,15 @@ onMounted(carregarFornecedor);
             <button
               type="submit"
               class="btn btn-primary"
+              :disabled="isSaving"
             >
-              {{ editando ? 'Atualizar Fornecedor' : 'Cadastrar Fornecedor' }}
+              {{
+                isSaving
+                  ? 'Salvando...'
+                  : editando
+                    ? 'Atualizar Fornecedor'
+                    : 'Cadastrar Fornecedor'
+              }}
             </button>
           </div>
         </form>
